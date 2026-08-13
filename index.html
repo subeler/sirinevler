@@ -107,7 +107,7 @@
             color: #1D1D1F;
             background-color: #FFF4E5;
             border: 1px solid #FDE6C5;
-            border-radius: 25px; /* Desktop rounded shape */
+            border-radius: 25px;
             font-weight: 700;
             padding: 14px 20px;
             cursor: pointer;
@@ -142,32 +142,30 @@
             100% { opacity: 1; transform: translateY(0); }
         }
 
-        .floating-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
+        .action-bar {
             display: flex;
-            flex-direction: column;
             gap: 10px;
-            z-index: 1000;
+            margin-bottom: 15px;
+            width: 100%;
         }
-        .float-btn {
+        .action-btn {
+            flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            padding: 10px 15px;
-            border-radius: 40px;
+            padding: 12px 15px;
+            border-radius: 10px;
             font-size: 13px;
             font-weight: 600;
             text-decoration: none;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
             transition: all 0.3s ease;
         }
-        .float-btn:hover { transform: scale(1.05); }
+        .action-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
         
-        .float-mail { background-color: #1D1D1F; color: #FFFFFF !important; }
-        .float-finance { background-color: #FFCC00; color: #1D1D1F !important; }
+        .action-mail { background-color: #1D1D1F; color: #FFFFFF !important; }
+        .action-finance { background-color: #FFCC00; color: #1D1D1F !important; }
 
         .search-container {
             position: relative;
@@ -204,54 +202,28 @@
         .hidden { display: none !important; }
 
         @media only screen and (max-width: 650px) {
-            .wrapper-td { padding: 0 !important; }
             .main-container { width: 100% !important; border-radius: 0 !important; border: none !important; }
-            
-            /* Butonlar sağ üstte kalacağı için başlığın üstüne binmemesi adına solda hizalayıp sağa boşluk ekledik */
-            .hero-td { padding: 25px 125px 25px 20px !important; text-align: left !important; }
+            .hero-td { padding: 25px 20px !important; text-align: center !important; }
             .hero-td h1 { font-size: 20px !important; }
-            
             .intro-pad { padding: 20px 20px 10px 20px !important; }
-            .content-pad { padding: 10px 15px 25px 15px !important; } /* Daha dar padding, tam sığdırma */
+            .content-pad { padding: 10px 20px 25px 20px !important; }
+            
+            /* Mobilde menüleri kompakt hale getirme */
+            details { margin-bottom: 8px !important; }
+            summary { 
+                padding: 10px 15px !important; 
+                font-size: 14px !important; 
+                border-radius: 12px !important; 
+            }
             .chip { padding: 7px 12px; font-size: 12px; }
             
-            /* Floating container sağ üstte kalacak ve biraz küçülecek */
-            .floating-container {
-                top: 15px !important;
-                bottom: auto !important;
-                right: 15px !important;
-                gap: 8px !important;
-            }
-            .float-btn {
-                padding: 8px 12px !important;
-                font-size: 11px !important;
-            }
-            .float-btn svg { width: 14px; height: 14px; }
-
-            /* Mobilde menüleri kompakt ve blok halinde yapma */
-            summary {
-                padding: 12px 15px !important;
-                font-size: 14px !important;
-                border-radius: 10px !important; /* Daha kompakt kenarlar */
-            }
-            details {
-                margin-bottom: 8px !important;
-            }
+            .action-bar { flex-direction: row; }
+            .action-btn { font-size: 11.5px !important; padding: 10px 8px !important; }
+            .action-btn svg { width: 14px; height: 14px; }
         }
     </style>
 </head>
 <body style="margin: 0; padding: 0; background-color: #F5F5F7;">
-
-<div class="floating-container">
-    <a href="mailto:sirinevler.bireysel@vakifbank.com.tr?subject=VakıfBank Ayrıcalıklar Dünyası" class="float-btn float-mail">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-        Şubemize Ulaşın
-    </a>
-    <a href="https://www.vakifbank.com.tr/tr/gunluk-finans" target="_blank" class="float-btn float-finance">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-        Günlük Finans
-    </a>
-</div>
 
 <table width="100%" bgcolor="#F5F5F7" cellpadding="0" cellspacing="0" border="0" style="table-layout: fixed;">
     <tr>
@@ -278,6 +250,18 @@
                 <tr>
                     <td class="content-pad" style="padding: 10px 45px 25px 45px;">
                         
+                        <!-- Butonlar Arama Alanının Üstüne ve Yan Yana Eklendi -->
+                        <div class="action-bar">
+                            <a href="mailto:sirinevler.bireysel@vakifbank.com.tr?subject=VakıfBank Ayrıcalıklar Dünyası" class="action-btn action-mail">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                Şubemize Ulaşın
+                            </a>
+                            <a href="https://www.vakifbank.com.tr/tr/gunluk-finans" target="_blank" class="action-btn action-finance">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                                Günlük Finans
+                            </a>
+                        </div>
+
                         <div class="search-container">
                             <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                             <input type="text" id="searchInput" class="search-input" placeholder="Kategori veya ürün ara (Örn: İhtiyaç Kredisi)..." autocomplete="off">
@@ -286,7 +270,7 @@
                         <div id="noResults" style="display: none; text-align: center; padding: 25px 20px; background-color: #FAFAFC; border-radius: 20px; border: 1px solid #E5E5EA; margin-bottom: 15px; animation: slideDown 0.3s ease-in-out;">
                             <p style="margin: 0 0 8px 0; font-size: 14px; color: #86868B; font-weight: 500;">Aradığınız menüyü bulamadık.</p>
                             <p style="margin: 0 0 15px 0; font-size: 16px; color: #1D1D1F; font-weight: 700;">Şubemize sormak ister misiniz?</p>
-                            <a href="mailto:sirinevler.bireysel@vakifbank.com.tr?subject=VakıfBank Ayrıcalıklar Dünyası" class="float-btn float-mail" style="display: inline-flex; position: static; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: auto;">
+                            <a href="mailto:sirinevler.bireysel@vakifbank.com.tr?subject=VakıfBank Ayrıcalıklar Dünyası" class="action-btn action-mail" style="display: inline-flex; position: static; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: auto;">
                                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                                 Şubemize Ulaşın
                             </a>
@@ -295,7 +279,6 @@
                         <details>
                             <summary>HESAPLAR</summary>
                             <div style="padding-top: 5px;">
-                                
                                 <span class="chip trigger-chip" onclick="toggleSub(this)">
                                     Vadesiz Hesaplar
                                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -535,8 +518,9 @@
 
                 <tr>
                     <td align="center" bgcolor="#F2F2F7" style="padding: 20px 40px; border-top: 1px solid #E5E5EA;">
-                        <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #515154; font-weight: 400;">
-                            Kurumunuza ve çalışanlarınıza özel tasarlayabileceğimiz ayrıcalıklar, indirimli oranlar ve avantajlı kampanyalar hakkında detaylı bilgi almak için sağ üstte bulunan <strong>"Şubemize Ulaşın"</strong> butonu üzerinden bizimle dilediğiniz zaman iletişime geçebilirsiniz.
+                        <!-- Metinler küçültüldü ve daraltıldı -->
+                        <p style="margin: 0 auto; max-width: 400px; font-size: 11px; line-height: 1.5; color: #515154; font-weight: 400; text-align: center;">
+                            Kurumunuza ve çalışanlarınıza özel tasarlayabileceğimiz ayrıcalıklar, indirimli oranlar ve avantajlı kampanyalar hakkında detaylı bilgi almak için <strong>"Şubemize Ulaşın"</strong> butonu üzerinden bizimle dilediğiniz zaman iletişime geçebilirsiniz.
                         </p>
                     </td>
                 </tr>
@@ -545,7 +529,8 @@
             <table width="100%" align="center" cellpadding="0" cellspacing="0" border="0" style="max-width: 750px; margin: 15px auto 0 auto;">
                 <tr>
                     <td align="center" style="padding: 0 20px;">
-                        <p style="margin: 0; font-size: 11px; color: #86868B; line-height: 1.6; font-weight: 400;">
+                        <!-- En alt metin daha da küçültüldü ve daraltıldı -->
+                        <p style="margin: 0 auto; max-width: 300px; font-size: 10px; color: #86868B; line-height: 1.5; font-weight: 400; text-align: center;">
                             © 2026 Türkiye Vakıflar Bankası T.A.O.<br>
                             Bu sayfa VakıfBank Şirinevler Şubesi tarafından bilgilendirme amaçlı hazırlanmıştır.
                         </p>
